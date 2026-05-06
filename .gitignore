@@ -1,0 +1,18 @@
+# 编辑器/缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+
+# 项目数据/密钥
+config.yaml
+config/local.yaml
+data/*.db
+data/exports/
+.env
+*.log

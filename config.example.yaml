@@ -1,0 +1,53 @@
+# 全局配置示例。复制为 config.yaml 后填入你自己的密钥。
+
+# ========== 海外平台 ==========
+reddit:
+  enabled: true
+  client_id: "${REDDIT_CLIENT_ID}"
+  client_secret: "${REDDIT_CLIENT_SECRET}"
+  user_agent: "hot-comments/0.1 by your_username"
+
+youtube:
+  enabled: true
+  api_key: "${YOUTUBE_API_KEY}"
+
+hackernews:
+  enabled: true   # 公开 API，无需 key
+
+# ========== 中文平台（通过 MediaCrawler 适配器） ==========
+mediacrawler:
+  enabled: false                      # 默认关闭。配置好 MediaCrawler 后再开
+  repo_path: "~/code/MediaCrawler"    # MediaCrawler 仓库本地路径
+  python: "python3"                   # MediaCrawler 用的 Python 解释器
+  platforms:                          # 启用哪些平台
+    - xhs       # 小红书
+    - dy        # 抖音
+    - wb        # 微博
+    - zhihu     # 知乎
+  login_type: "qrcode"                # qrcode | phone | cookie
+  headless: false                     # 首次登录需要 false
+  save_data_option: "json"            # MediaCrawler 输出格式
+  max_notes_per_keyword: 30
+  max_comments_per_note: 50
+
+# ========== 抓取参数 ==========
+search:
+  default_days: 365                   # 默认抓取近一年
+  min_likes: 100                      # 默认最低点赞阈值
+  per_platform_limit: 200             # 每个平台最多返回多少条
+  concurrency: 4                      # 平台间并发数
+
+# ========== 分类器 ==========
+classifier:
+  mode: "rule"                        # rule | hf | llm | hybrid
+  taxonomy_path: "config/taxonomy.yaml"
+  hf_sentiment_model: "uer/roberta-base-finetuned-jd-binary-chinese"
+  llm:
+    provider: "anthropic"
+    api_key: "${ANTHROPIC_API_KEY}"
+    model: "claude-haiku-4-5-20251001"
+
+# ========== 存储 ==========
+storage:
+  sqlite_path: "data/hotcomments.db"
+  export_dir: "data/exports"

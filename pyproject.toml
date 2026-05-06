@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hot-comments"
+version = "0.1.0"
+description = "聚合国内外平台高赞评论并自动分类的命令行/Web 工具"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "you" }]
+license = { text = "MIT" }
+dependencies = [
+    "click>=8.1",
+    "rich>=13.7",
+    "pydantic>=2.5",
+    "pyyaml>=6.0",
+    "httpx>=0.27",
+    "tenacity>=8.2",
+    "python-dateutil>=2.9",
+    "praw>=7.7",
+    "google-api-python-client>=2.100",
+    "jieba>=0.42",
+    "snownlp>=0.12",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "jinja2>=3.1",
+    "aiosqlite>=0.20",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+hf = ["transformers>=4.40", "torch>=2.2"]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.4"]
+
+[project.scripts]
+hotcomments = "hotcomments.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
